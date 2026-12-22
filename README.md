@@ -10,6 +10,7 @@ Projet réalisé dans le cadre d'un TP visant à pratiquer la gestion de version
 ## Fonctionnalités réalisées
 - Initialisation du projet et affichage d'un message d'accueil.
 - Saisie du choix du joueur, tirage aléatoire du coup de l'ordinateur et détermination du gagnant sur une manche.
+- Contrôle des saisies invalides et enchaînement de plusieurs manches.
 
 ## Technologies utilisées
 - Java

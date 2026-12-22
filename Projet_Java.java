@@ -20,11 +20,24 @@ public class Projet_Java {
         Scanner scanner = new Scanner(System.in);
         Random random = new Random();
         String[] choixPossibles = {"pierre", "feuille", "ciseaux"};
-
+        int nombreManches = 3;
         System.out.println("=== Pierre - Feuille - Ciseaux ===");
         System.out.print("Entrez votre choix (pierre, feuille, ciseaux) : ");
         String joueur = scanner.nextLine().trim().toLowerCase();
+for (int manche = 1; manche <= nombreManches; manche++) {
+            System.out.println("\n--- Manche " + manche + " ---");
+            boolean saisieValide = false;
 
+            while (!saisieValide) {
+                System.out.print("Entrez votre choix (pierre, feuille, ciseaux) : ");
+                joueur = scanner.nextLine().trim().toLowerCase();
+                if (joueur.equals("pierre") || joueur.equals("feuille") || joueur.equals("ciseaux")) {
+                    saisieValide = true;
+                } else {
+                    System.out.println("Choix invalide. Veuillez saisir pierre, feuille ou ciseaux.");
+                }
+            }
+}
         String ordinateur = choixPossibles[random.nextInt(choixPossibles.length)];
         System.out.println("L'ordinateur a choisi : " + ordinateur);
 
@@ -38,8 +51,19 @@ public class Projet_Java {
             System.out.println("L'ordinateur gagne cette manche !");
         }
 
+        if (joueur.equals(ordinateur)) {
+            System.out.println("Égalité !");
+        } else if ((joueur.equals("pierre") && ordinateur.equals("ciseaux"))
+                || (joueur.equals("feuille") && ordinateur.equals("pierre"))
+                || (joueur.equals("ciseaux") && ordinateur.equals("feuille"))) {
+            System.out.println("Vous gagnez cette manche !");
+        } else {
+            System.out.println("L'ordinateur gagne cette manche !");
+        }
+
         scanner.close();
-    
+   
     }
-    
 }
+    
+
