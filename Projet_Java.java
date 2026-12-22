@@ -21,6 +21,9 @@ public class Projet_Java {
         Random random = new Random();
         String[] choixPossibles = {"pierre", "feuille", "ciseaux"};
         int nombreManches = 3;
+        int scoreJoueur = 0;
+        int scoreOrdinateur = 0;
+        int egalites = 0;
         System.out.println("=== Pierre - Feuille - Ciseaux ===");
         System.out.print("Entrez votre choix (pierre, feuille, ciseaux) : ");
         String joueur = scanner.nextLine().trim().toLowerCase();
@@ -47,20 +50,24 @@ for (int manche = 1; manche <= nombreManches; manche++) {
                 || (joueur.equals("feuille") && ordinateur.equals("pierre"))
                 || (joueur.equals("ciseaux") && ordinateur.equals("feuille"))) {
             System.out.println("Vous gagnez cette manche !");
+            scoreJoueur++;
         } else {
             System.out.println("L'ordinateur gagne cette manche !");
+            scoreOrdinateur++;
         }
 
-        if (joueur.equals(ordinateur)) {
-            System.out.println("Égalité !");
-        } else if ((joueur.equals("pierre") && ordinateur.equals("ciseaux"))
-                || (joueur.equals("feuille") && ordinateur.equals("pierre"))
-                || (joueur.equals("ciseaux") && ordinateur.equals("feuille"))) {
-            System.out.println("Vous gagnez cette manche !");
+      System.out.println("\n=== Résultat final ===");
+        System.out.println("Score joueur : " + scoreJoueur);
+        System.out.println("Score ordinateur : " + scoreOrdinateur);
+        System.out.println("Égalités : " + egalites);
+
+        if (scoreJoueur > scoreOrdinateur) {
+            System.out.println("Félicitations, vous remportez la partie !");
+        } else if (scoreOrdinateur > scoreJoueur) {
+            System.out.println("L'ordinateur remporte la partie.");
         } else {
-            System.out.println("L'ordinateur gagne cette manche !");
+            System.out.println("La partie se termine sur une égalité.");
         }
-
         scanner.close();
    
     }
